@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoSort AI Chat – Conversational AI Waste Assistant</title>
+  <meta name="description" content="Talk to EcoSort AI to classify household waste items. Ask via text, voice, or image upload. Receive instant disposal instructions.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+<body class="chatbot-body-theme">
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo" id="nav-logo-link">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+        <path d="M12 6v12M6 12h12M12 2a10 10 0 0 1 10 10"/>
+      </svg>
+      <span>EcoSort AI</span>
+    </a>
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" id="nav-home">Home</a></li>
+      <li><a href="problem.html" id="nav-problem">The Problem</a></li>
+      <li><a href="how-it-works.html" id="nav-how">How It Works</a></li>
+      <li><a href="classify.html" id="nav-classify">Waste Classifier</a></li>
+      <li><a href="chatbot.html" class="active-link" id="nav-chatbot">EcoSort AI Chat</a></li>
+    </ul>
+  </nav>
+
+  <!-- Chat Area Container -->
+  <main class="chat-main-container">
+    <div class="chat-window" id="chat-window">
+      
+      <!-- Chat Header -->
+      <div class="chat-header">
+        <div class="bot-avatar-header">
+          <svg class="bot-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="10" rx="2"/>
+            <circle cx="12" cy="5" r="2"/>
+            <path d="M12 7v4M8 15h.01M16 15h.01M12 19h.01"/>
+          </svg>
+          <span class="bot-status-dot"></span>
+        </div>
+        <div class="chat-header-info">
+          <h2>EcoSort AI</h2>
+          <p>AI Waste Segregation Assistant</p>
+        </div>
+      </div>
+
+      <!-- Messages Stream -->
+      <div class="chat-messages-feed" id="chat-messages-feed">
+        
+        <!-- Welcome Bot Message -->
+        <div class="chat-msg-row bot-msg">
+          <div class="msg-avatar">
+            <svg class="bot-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="10" rx="2"/>
+              <circle cx="12" cy="5" r="2"/>
+              <path d="M12 7v4M8 15h.01M16 15h.01M12 19h.01"/>
+            </svg>
+          </div>
+          <div class="msg-bubble-wrap">
+            <div class="msg-bubble text-bubble">
+              <p>Namaste! I am EcoSort AI, your smart waste segregation assistant. 🌍🤖</p>
+              <p>Type a waste item (like "plastic bottle" or "banana peel"), upload a photo of your trash, or speak to me using your mic. I will show you exactly how to dispose of it!</p>
+            </div>
+            <span class="msg-time">Just now</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Live Voice / Audio Status Overlay (Hidden by Default) -->
+      <div class="chat-voice-overlay" id="chat-voice-overlay">
+        <div class="voice-ripple-container">
+          <div class="ripple-ring"></div>
+          <div class="ripple-ring"></div>
+          <div class="ripple-ring"></div>
+          <button class="voice-overlay-close-btn" id="voice-overlay-close-btn" title="Cancel recording">✕</button>
+          <svg class="voice-mic-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v1a7 7 0 0 1-14 0v-1M12 19v4M8 23h8"/>
+          </svg>
+        </div>
+        <p class="voice-overlay-status" id="voice-overlay-status">Listening... Speak now</p>
+        <p class="voice-overlay-transcript" id="voice-overlay-transcript">"..."</p>
+      </div>
+
+      <!-- Chat Bottom Controls Bar -->
+      <div class="chat-footer-controls">
+        
+        <!-- Image Preview Indicator (Hidden by default) -->
+        <div class="image-upload-preview-bar" id="image-preview-bar">
+          <span class="preview-title">Selected Image:</span>
+          <div class="preview-image-container">
+            <img src="" id="selected-image-tag" alt="Upload preview">
+            <button class="remove-preview-btn" id="remove-preview-btn" title="Remove image">✕</button>
+          </div>
+        </div>
+
+        <div class="chat-input-row">
+          
+          <!-- Camera / Upload Button -->
+          <button class="chat-control-btn btn-camera" id="btn-chat-camera" title="Upload trash photo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+          </button>
+          <input type="file" id="chat-file-input" style="display:none;" accept="image/*">
+
+          <!-- Text Field -->
+          <input type="text" id="chat-text-input" class="chat-text-input" placeholder="Ask EcoSort AI: Where should I throw... ?" autocomplete="off">
+
+          <!-- Microphone Button -->
+          <button class="chat-control-btn btn-mic" id="btn-chat-mic" title="Speak item name">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+              <path d="M19 10v1a7 7 0 0 1-14 0v-1M12 19v4M8 23h8"/>
+            </svg>
+          </button>
+
+          <!-- Send Text Button -->
+          <button class="chat-send-btn" id="btn-chat-send" title="Send message">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Disclaimer & Info -->
+        <div class="chat-disclaimer">
+          Prototype — disposal info is for demonstration purposes. EcoSort AI 1M1B AI project.
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>
